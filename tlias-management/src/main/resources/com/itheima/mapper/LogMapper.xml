@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.itheima.mapper.LogMapper">
+    <select id="list" resultType="com.itheima.pojo.OperateLog">
+        select 
+            id,
+            operate_emp_id as operateEmpId,
+            operate_time as operateTime,
+            class_name as className,
+            method_name as methodName,
+            method_params as methodParams,
+            return_value as returnValue,
+            cost_time as costTime,
+            operate_emp_name as operateEmpName
+        from operate_log
+        <where>
+            <if test="queryString != null and queryString != ''">
+                (class_name like concat('%', #{queryString}, '%') or method_name like concat('%', #{queryString}, '%'))
+            </if>
+        </where>
+        order by operate_time desc
+    </select>
+</mapper>
